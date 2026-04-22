@@ -12,14 +12,12 @@ namespace Infrastructure.Repository
         {
         }
 
-        public override async Task<Cast?> GetById(int id)
+        public override async Task<Cast?> GetByIdAsync(int id)
         {
-            var cast = await _dbContext.Casts
+            return await _dbContext.Casts
                 .Include(c => c.MovieCasts)
-                    .ThenInclude(mc => mc.Movie)
+                .ThenInclude(mc => mc.Movie)
                 .FirstOrDefaultAsync(c => c.Id == id);
-
-            return cast;
         }
 
         public async Task<CastDetailsModel?> GetCastDetails(int id)

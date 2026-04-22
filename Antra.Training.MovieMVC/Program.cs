@@ -24,6 +24,8 @@ builder.Services.AddScoped<IMovieRepository, MovieRepository>();
 builder.Services.AddScoped<ICastRepository, CastRepository>();
 builder.Services.AddScoped<IGenreRepository, GenreRepository>();
 
+
+
 builder.Services.AddScoped<IMovieService, MovieService>();
 builder.Services.AddScoped<ICastService, CastService>();
 

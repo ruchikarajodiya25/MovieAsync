@@ -5,8 +5,10 @@ namespace ApplicationCore.Contract.Repositories
 {
     public interface IMovieRepository : IRepository<Movie>
     {
-        Task<IEnumerable<Movie>> GetHighestGrossingMovies();
-        Task<Movie?> GetMoviebyId(int id);
-        Task<MovieDetailsModel?> GetMovieDetails(int id);
+        
+        Task<IEnumerable<Movie>> GetHighestGrossingMoviesAsync();
+        Task<Movie?> GetMovieByIdAsync(int id);
+        Task<MovieDetailsModel?> GetMovieDetailsAsync(int id);
+        Task<PaginatedResultSet<MovieCardModel>> GetMoviesByGenreAsync(int genreId, int pageSize, int pageNumber);
     }
 }

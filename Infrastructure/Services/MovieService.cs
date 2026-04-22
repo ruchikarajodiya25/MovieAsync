@@ -13,24 +13,27 @@ namespace Infrastructure.Services
             _movieRepository = movieRepository;
         }
 
-        public async Task<IEnumerable<MovieCardModel>> GetHighestGrossingMovies()
+        public async Task<IEnumerable<MovieCardModel>> GetHighestGrossingMoviesAsync()
         {
-            var movies = await _movieRepository.GetHighestGrossingMovies();
+            var movies = await _movieRepository.GetHighestGrossingMoviesAsync();
 
-            var response = movies.Select(m => new MovieCardModel
+            return movies.Select(m => new MovieCardModel
             {
                 Id = m.Id,
                 Title = m.Title,
                 PosterUrl = m.PosterUrl,
                 Rating = m.Rating
             });
-
-            return response;
         }
 
-        public async Task<MovieDetailsModel?> GetMovieDetails(int id)
+        public async Task<MovieDetailsModel?> GetMovieDetailsAsync(int id)
         {
-            return await _movieRepository.GetMovieDetails(id);
+            return await _movieRepository.GetMovieDetailsAsync(id);
+        }
+
+        public async Task<PaginatedResultSet<MovieCardModel>> GetMoviesByGenreAsync(int genreId, int pageSize, int pageNumber)
+        {
+            return await _movieRepository.GetMoviesByGenreAsync(genreId, pageSize, pageNumber);
         }
     }
 }

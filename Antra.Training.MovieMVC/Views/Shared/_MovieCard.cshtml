@@ -1,0 +1,12 @@
+﻿@model ApplicationCore.Models.MovieCardModel
+
+<div class="card h-100">
+    <img src="@Model.PosterUrl" class="card-img-top" alt="@Model.Title" />
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+        <p>Rating: @Model.Rating</p>
+        <a asp-controller="Movies" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-primary">
+            Details
+        </a>
+    </div>
+</div>

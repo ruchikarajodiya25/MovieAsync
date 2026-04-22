@@ -1,0 +1,21 @@
+﻿@model IEnumerable<ApplicationCore.Entities.Genre>
+
+<div class="dropdown">
+    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+        Genres
+    </button>
+
+    <ul class="dropdown-menu">
+        @foreach (var genre in Model)
+        {
+            <li>
+                <a class="dropdown-item"
+                   asp-controller="Movies"
+                   asp-action="MoviesByGenre"
+                   asp-route-id="@genre.Id">
+                    @genre.Name
+                </a>
+            </li>
+        }
+    </ul>
+</div>

@@ -14,13 +14,19 @@ namespace Antra.Training.MovieMVC.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var movies = await _movieService.GetHighestGrossingMovies();
+            var movies = await _movieService.GetHighestGrossingMoviesAsync();
+            return View(movies);
+        }
+        public async Task<IActionResult> MoviesByGenre(int id, int pageSize = 30, int pageNumber = 1)
+        {
+            var movies = await _movieService.GetMoviesByGenreAsync(id, pageSize, pageNumber);
+            ViewBag.GenreId = id;
             return View(movies);
         }
 
         public async Task<IActionResult> Details(int id)
         {
-            var movie = await _movieService.GetMovieDetails(id);
+            var movie = await _movieService.GetMovieDetailsAsync(id);
 
             if (movie == null)
             {
@@ -29,5 +35,6 @@ namespace Antra.Training.MovieMVC.Controllers
 
             return View(movie);
         }
+
     }
 }

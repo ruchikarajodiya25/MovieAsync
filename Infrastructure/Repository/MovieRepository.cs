@@ -12,45 +12,32 @@ namespace Infrastructure.Repository
         {
         }
 
-        public async Task<IEnumerable<Movie>> GetHighestGrossingMovies()
+        public async Task<IEnumerable<Movie>> GetHighestGrossingMoviesAsync()
         {
-            var movies = await _dbContext.Movies
+            return await _dbContext.Movies
                 .OrderByDescending(m => m.Revenue)
                 .Take(30)
                 .ToListAsync();
-
-            return movies;
         }
 
-        public async Task<Movie?> GetMoviebyId(int id)
+        public async Task<Movie?> GetMovieByIdAsync(int id)
         {
-            var movie = await _dbContext.Movies
+            return await _dbContext.Movies
                 .Include(m => m.MovieGenres)
                     .ThenInclude(mg => mg.Genre)
                 .Include(m => m.Trailers)
                 .Include(m => m.MovieCasts)
                     .ThenInclude(mc => mc.Cast)
                 .FirstOrDefaultAsync(m => m.Id == id);
-
-            return movie;
         }
 
-        public async Task<MovieDetailsModel?> GetMovieDetails(int id)
+        public async Task<MovieDetailsModel?> GetMovieDetailsAsync(int id)
         {
-            var movie = await _dbContext.Movies
-                .Include(m => m.MovieGenres)
-                    .ThenInclude(mg => mg.Genre)
-                .Include(m => m.Trailers)
-                .Include(m => m.MovieCasts)
-                    .ThenInclude(mc => mc.Cast)
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var movie = await GetMovieByIdAsync(id);
 
-            if (movie == null)
-            {
-                return null;
-            }
+            if (movie == null) return null;
 
-            var movieDetails = new MovieDetailsModel
+            return new MovieDetailsModel
             {
                 Id = movie.Id,
                 Title = movie.Title,
@@ -81,8 +68,36 @@ namespace Infrastructure.Repository
                     ProfilePath = mc.Cast.ProfilePath
                 }).ToList()
             };
+        }
 
-            return movieDetails;
+        public async Task<PaginatedResultSet<MovieCardModel>> GetMoviesByGenreAsync(int genreId, int pageSize, int pageNumber)
+        {
+            var query = _dbContext.MovieGenres
+                .Where(mg => mg.GenreId == genreId)
+                .Select(mg => mg.Movie);
+
+            var totalCount = await query.CountAsync();
+
+            var movies = await query
+                .OrderBy(m => m.Title)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Select(m => new MovieCardModel
+                {
+                    Id = m.Id,
+                    Title = m.Title,
+                    PosterUrl = m.PosterUrl,
+                    Rating = m.Rating
+                })
+                .ToListAsync();
+
+            return new PaginatedResultSet<MovieCardModel>
+            {
+                Data = movies,
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                TotalCount = totalCount
+            };
         }
     }
 }

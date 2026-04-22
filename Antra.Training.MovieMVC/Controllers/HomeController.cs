@@ -1,32 +1,80 @@
-using System.Diagnostics;
-using Antra.Training.MovieMVC.Models;
+using ApplicationCore.Contract.Repositories;
+using ApplicationCore.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Antra.Training.MovieMVC.Controllers
 {
-    public class HomeController : Controller
+    public class GenreController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly IGenreRepository _genreRepository;
 
-        public HomeController(ILogger<HomeController> logger)
+        public GenreController(IGenreRepository genreRepository)
         {
-            _logger = logger;
+            _genreRepository = genreRepository;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
+        {
+            var genres = await _genreRepository.GetAllAsync();
+            return View(genres);
+        }
+
+        public IActionResult Create()
         {
             return View();
         }
 
-        public IActionResult Privacy()
+        [HttpPost]
+        public async Task<IActionResult> Create(Genre genre)
         {
-            return View();
+            if (!ModelState.IsValid)
+            {
+                return View(genre);
+            }
+
+            await _genreRepository.InsertAsync(genre);
+            return RedirectToAction(nameof(Index));
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        public async Task<IActionResult> Edit(int id)
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            var genre = await _genreRepository.GetByIdAsync(id);
+            if (genre == null)
+            {
+                return NotFound();
+            }
+
+            return View(genre);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(Genre genre)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(genre);
+            }
+
+            await _genreRepository.UpdateAsync(genre);
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> Delete(int id)
+        {
+            var genre = await _genreRepository.GetByIdAsync(id);
+            if (genre == null)
+            {
+                return NotFound();
+            }
+
+            return View(genre);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            await _genreRepository.DeleteAsync(id);
+            return RedirectToAction(nameof(Index));
         }
     }
 }

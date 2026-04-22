@@ -1,2 +1,9 @@
 ﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" asp-controller="Movies" asp-action="Index">MovieShop</a>
+
+        @await Component.InvokeAsync("Genres")
+    </div>
+</nav>

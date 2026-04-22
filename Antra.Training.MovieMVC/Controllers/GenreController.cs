@@ -15,7 +15,7 @@ namespace MovieShopMVC.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var genres = await _genreRepository.GetAll();
+            var genres = await _genreRepository.GetAllAsync();
             return View(genres);
         }
 
@@ -29,13 +29,13 @@ namespace MovieShopMVC.Controllers
         {
             if (!ModelState.IsValid) return View(genre);
 
-            await _genreRepository.Insert(genre);
+            await _genreRepository.InsertAsync(genre);
             return RedirectToAction("Index");
         }
 
         public async Task<IActionResult> Edit(int id)
         {
-            var genre = await _genreRepository.GetById(id);
+            var genre = await _genreRepository.GetByIdAsync(id);
             if (genre == null) return NotFound();
 
             return View(genre);
@@ -46,13 +46,13 @@ namespace MovieShopMVC.Controllers
         {
             if (!ModelState.IsValid) return View(genre);
 
-            await _genreRepository.Update(genre);
+            await _genreRepository.UpdateAsync(genre);
             return RedirectToAction("Index");
         }
 
         public async Task<IActionResult> Delete(int id)
         {
-            var genre = await _genreRepository.GetById(id);
+            var genre = await _genreRepository.GetByIdAsync(id);
             if (genre == null) return NotFound();
 
             return View(genre);
@@ -61,7 +61,7 @@ namespace MovieShopMVC.Controllers
         [HttpPost, ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            await _genreRepository.Delete(id);
+            await _genreRepository.DeleteAsync(id);
             return RedirectToAction("Index");
         }
     }
